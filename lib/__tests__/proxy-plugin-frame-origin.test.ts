@@ -20,6 +20,8 @@ vi.mock('@/lib/admin/config-manager', () => ({
 }));
 vi.mock('@/lib/setup/state', () => ({ detectSetupState: vi.fn(() => 'configured') }));
 vi.mock('@/lib/admin/csp-frame-origins', () => ({ getEnabledPluginFrameOrigins: vi.fn(async () => []) }));
+const mediaFeatures = vi.hoisted(() => ({ list: [] as string[] }));
+vi.mock('@/lib/admin/plugin-media-features', () => ({ getEnabledPluginMediaFeatures: vi.fn(async () => mediaFeatures.list) }));
 vi.mock('next-intl/middleware', async () => {
   const { NextResponse } = await import('next/server');
   return { default: () => () => NextResponse.next() };
@@ -46,6 +48,33 @@ beforeEach(() => {
   for (const key of Object.keys(adminConfig)) delete adminConfig[key];
   adminConfig.pluginFrameSubdomain = 'plugins';
   policy.features.pluginsEnabled = true;
+  mediaFeatures.list = [];
+});
+
+// A privileged plugin's microphone or camera (frame-features.ts): the
+// webmail's header names the plugin origin, as no frame's `allow` widens it,
+// and the sandbox document on the plugin host allows itself.
+describe('the microphone and camera of a privileged plugin', () => {
+  it('are allowed to the plugin origin by the webmail page', async () => {
+    mediaFeatures.list = ['camera', 'microphone'];
+    const response = await load(MAIL, '/en/mail', { dest: 'document' });
+
+    expect(response.headers.get('permissions-policy'))
+      .toBe(`camera=(self "http://${PLUGINS}"), microphone=(self "http://${PLUGINS}"), geolocation=(), payment=()`);
+  });
+
+  it('are allowed by the sandbox document on the plugin host', async () => {
+    mediaFeatures.list = ['microphone'];
+    const response = await load(PLUGINS, '/plugin-sandbox-privileged');
+
+    expect(response.headers.get('permissions-policy')).toBe('camera=(), microphone=(self), geolocation=(), payment=()');
+  });
+
+  it('stay off without a plugin that declares them', async () => {
+    const response = await load(MAIL, '/en/mail', { dest: 'document' });
+
+    expect(response.headers.get('permissions-policy')).toBe('camera=(), microphone=(), geolocation=(), payment=()');
+  });
 });
 
 describe('the plugin host', () => {

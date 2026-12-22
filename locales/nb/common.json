@@ -7541,6 +7541,22 @@
         "title": "Vise egne varselpaneler",
         "body": "Vise et eget lite panel nederst på skjermen, der appens meldinger vises, for eksempel ved en innkommende samtale. Det blokkerer ikke siden, du kan skrive videre og lukke det. Hvert varsel navngir programtillegget."
       },
+      "media_microphone": {
+        "title": "Bruke mikrofonen din",
+        "body": "Høre det mikrofonen din fanger opp, for eksempel for samtaler eller diktering. Nettleseren kan også spørre deg, og viser når den er på."
+      },
+      "media_camera": {
+        "title": "Bruke kameraet ditt",
+        "body": "Se det kameraet ditt viser, for eksempel for videosamtaler. Nettleseren kan også spørre deg, og viser når det er på."
+      },
+      "media_screen": {
+        "title": "Dele skjermen din",
+        "body": "Be om å se skjermen din, et vindu eller en fane, for eksempel for å dele den i en samtale. Nettleseren spør deg hver gang og lar deg velge hva du deler."
+      },
+      "ui_fullscreen": {
+        "title": "Vise innhold i fullskjerm",
+        "body": "Fylle hele skjermen med eget innhold, for eksempel en video. Trykk Esc for å avslutte."
+      },
       "ui_notifications": {
         "title": "Vise varsler",
         "body": "Vise varsler på enheten din, eller i appen hvis du ikke har tillatt dem. Hvert varsel viser navnet på tillegget. Tillegget ser også meldingene appen viser deg."

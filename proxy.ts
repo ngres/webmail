@@ -4,6 +4,7 @@ import { routing } from "./i18n/routing";
 import { localeFromAcceptLanguage } from "./i18n/locale-matcher";
 import { isSameOriginRequest } from "./lib/security/same-origin";
 import { getEnabledPluginFrameOrigins } from "./lib/admin/csp-frame-origins";
+import { getEnabledPluginMediaFeatures } from "./lib/admin/plugin-media-features";
 import {
   inlineAppFrameOrigins,
   parseAppFrameOrigins,
@@ -455,6 +456,10 @@ export async function proxy(request: NextRequest) {
   const pluginFrameOrigins = configManager.getPolicy().features?.pluginsEnabled === true
     ? await getEnabledPluginFrameOrigins()
     : [];
+  // The microphone and camera privileged plugins declare (frame-features.ts).
+  const pluginMediaFeatures = configManager.getPolicy().features?.pluginsEnabled === true
+    ? await getEnabledPluginMediaFeatures()
+    : [];
 
   // Sidebar Apps set to open "inline" are a per-user setting the proxy can't
   // read, so the client mirrors their origins into a cookie (#787). Ignored
@@ -608,10 +613,14 @@ export async function proxy(request: NextRequest) {
   // Camera and microphone are off. An inline app the operator granted them
   // (its policy entry's `allow`) is named here, as no frame's `allow` can
   // widen this header; a frame gets a feature only while this document has it
-  // too, so `self` comes with it.
+  // too, so `self` comes with it. So is a privileged plugin that declares one:
+  // its frames load from this origin (`self`; on the plugin host, the frame's
+  // own document) or from the plugin origin, when one is set.
   const mediaAllowlist = (feature: "camera" | "microphone") => {
     const origins = [...new Set(managedAppLists.flatMap((apps) => managedAppOriginsWith(apps, feature)))];
-    return origins.length > 0 ? ["self", ...origins.map((origin) => `"${origin}"`)].join(" ") : "";
+    const forPlugins = pluginMediaFeatures.includes(feature);
+    if (forPlugins && privilegedFrameOrigin && !origins.includes(privilegedFrameOrigin)) origins.push(privilegedFrameOrigin);
+    return origins.length > 0 || forPlugins ? ["self", ...origins.map((origin) => `"${origin}"`)].join(" ") : "";
   };
   response.headers.set(
     "Permissions-Policy",

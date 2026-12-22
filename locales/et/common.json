@@ -7569,6 +7569,22 @@
         "title": "Teadete kuvamine",
         "body": "Kuvada ekraani allservas oma väike paneel, kus ilmuvad ka rakenduse teated, näiteks sissetuleva kõne korral. See ei blokeeri lehte, saate edasi kirjutada ja selle sulgeda. Igaüks nimetab pistikprogrammi."
       },
+      "media_microphone": {
+        "title": "Kasutada mikrofoni",
+        "body": "Kuulda, mida su mikrofon salvestab, näiteks kõnede või dikteerimise jaoks. Ka brauser võib sinult küsida ja näitab, kui see on sees."
+      },
+      "media_camera": {
+        "title": "Kasutada kaamerat",
+        "body": "Näha, mida su kaamera näitab, näiteks videokõnede jaoks. Ka brauser võib sinult küsida ja näitab, kui see on sees."
+      },
+      "media_screen": {
+        "title": "Jagada ekraani",
+        "body": "Paluda näha su ekraani, akent või vahekaarti, näiteks selle jagamiseks kõnes. Brauser küsib iga kord ja laseb valida, mida jagada."
+      },
+      "ui_fullscreen": {
+        "title": "Näidata sisu täisekraanil",
+        "body": "Täita kogu ekraan oma sisuga, näiteks videoga. Väljumiseks vajuta Esc."
+      },
       "ui_notifications": {
         "title": "Näita märguandeid",
         "body": "Näidata märguandeid sinu seadmes või rakenduses, kui pole neid lubanud. Iga märguanne nimetab pistikprogrammi. Pistikprogramm näeb ka teateid, mida rakendus sulle näitab."

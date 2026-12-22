@@ -18,6 +18,7 @@ export type { RegionalSnapshot };
 import { withBasePath } from '../browser-navigation';
 import { MIRRORED_ROOT_ATTRIBUTES, snapshotHostTheme, type ThemeSnapshot } from './host-theme';
 import { snapshotHostFeatures, watchHostFeatures } from './host-features';
+import { pluginFrameAllow } from './frame-features';
 import { watchPluginStorage } from './storage-events';
 import { assistantFeatures } from './assistant';
 import { keystoreFeature } from './host-api-keystore';
@@ -460,13 +461,14 @@ export class SandboxInstance {
     if (!this.privileged && process.env.NODE_ENV === 'development') warnDevSandboxOnce();
     this.iframe.setAttribute('sandbox', sandboxFlags);
     this.iframe.setAttribute('referrerpolicy', 'no-referrer');
-    // "Copy" buttons in plugin UIs. Writing only; reading the clipboard
-    // stays off. A privileged frame on the plugin origin is cross-origin to
-    // the page, so WebAuthn (unlocking a key with a passkey) has to be passed
-    // down by name; on the webmail's own origin the frame has it anyway.
-    this.iframe.setAttribute('allow', this.separateOrigin
-      ? 'clipboard-write; publickey-credentials-get; publickey-credentials-create'
-      : 'clipboard-write');
+    // Copy buttons, WebAuthn on the plugin origin, and the browser features
+    // the plugin was granted (frame-features.ts). Set before the frame loads:
+    // a change to `allow` counts only from the next navigation, so a new
+    // grant restarts the plugin.
+    this.iframe.setAttribute('allow', pluginFrameAllow(plugin, {
+      privileged: this.privileged,
+      separateOrigin: this.separateOrigin !== null,
+    }));
     this.iframe.title = `plugin-${plugin.id}-${initPayload.mode}`;
     // Which plugin and slot, for tests and tools: a slot frame's title is its
     // name for screen readers, set by the page in the user's language.

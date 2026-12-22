@@ -5,10 +5,10 @@ import { slotSpec } from '../plugin-slot-catalog';
 
 /**
  * What an admin's install doesn't settle. These reach things on the user's own computer that
- * the admin has no say over, so the user is asked even for a plugin the admin put there, and
- * also when an update adds one to it.
+ * the admin has no say over (certificates, the microphone, the camera, the screen), so the
+ * user is asked even for a plugin the admin put there, and also when an update adds one to it.
  */
-export const ALWAYS_ASK_USER: ReadonlySet<string> = new Set(['keystore']);
+export const ALWAYS_ASK_USER: ReadonlySet<string> = new Set(['keystore', 'media:microphone', 'media:camera', 'media:screen']);
 
 /**
  * Permissions a released plugin needs but whose manifest predates them. The

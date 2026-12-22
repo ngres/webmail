@@ -7544,6 +7544,22 @@
         "title": "Zobrazovat upozornění",
         "body": "Zobrazit vlastní malý panel dole na obrazovce, kde se objevují zprávy aplikace, například při příchozím hovoru. Neblokuje stránku, můžete dál psát a můžete ho zavřít. Každé upozornění uvádí název pluginu."
       },
+      "media_microphone": {
+        "title": "Používat mikrofon",
+        "body": "Slyšet, co zachytí váš mikrofon, například pro hovory nebo diktování. Prohlížeč se vás může zeptat také a ukazuje, kdy je zapnutý."
+      },
+      "media_camera": {
+        "title": "Používat kameru",
+        "body": "Vidět, co ukazuje vaše kamera, například pro videohovory. Prohlížeč se vás může zeptat také a ukazuje, kdy je zapnutá."
+      },
+      "media_screen": {
+        "title": "Sdílet obrazovku",
+        "body": "Žádat o pohled na vaši obrazovku, okno nebo kartu, například pro sdílení v hovoru. Prohlížeč se vás pokaždé zeptá a nechá vás vybrat, co sdílet."
+      },
+      "ui_fullscreen": {
+        "title": "Zobrazit obsah na celou obrazovku",
+        "body": "Vyplnit celou obrazovku vlastním obsahem, například videem. Klávesou Esc ji opustíte."
+      },
       "ui_notifications": {
         "title": "Zobrazovat oznámení",
         "body": "Zobrazuje oznámení ve vašem zařízení, nebo v aplikaci, pokud jste je nepovolili. Každé uvádí název pluginu. Plugin také vidí upozornění, která vám aplikace zobrazuje."

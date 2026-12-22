@@ -7548,6 +7548,22 @@
         "title": "Afficher des avis",
         "body": "Afficher un petit panneau en bas de l'écran, là où apparaissent les messages de l'application, par exemple pour un appel entrant. Il ne bloque pas la page, vous pouvez continuer à taper et le fermer. Chacun indique le nom du plugin."
       },
+      "media_microphone": {
+        "title": "Utiliser votre micro",
+        "body": "Entendre ce que capte votre micro, par exemple pour des appels ou de la dictée. Votre navigateur peut aussi vous le demander, et indique quand il est actif."
+      },
+      "media_camera": {
+        "title": "Utiliser votre caméra",
+        "body": "Voir ce que montre votre caméra, par exemple pour des appels vidéo. Votre navigateur peut aussi vous le demander, et indique quand elle est active."
+      },
+      "media_screen": {
+        "title": "Partager votre écran",
+        "body": "Demander à voir votre écran, une fenêtre ou un onglet, par exemple pour le partager pendant un appel. Votre navigateur vous le demande à chaque fois et vous laisse choisir ce que vous partagez."
+      },
+      "ui_fullscreen": {
+        "title": "Afficher en plein écran",
+        "body": "Remplir tout l'écran avec son propre contenu, par exemple une vidéo. Appuyez sur Échap pour quitter."
+      },
       "ui_notifications": {
         "title": "Afficher des notifications",
         "body": "Afficher des notifications sur votre appareil, ou dans l'application si vous ne les avez pas autorisées. Chacune indique le nom du plugin. Le plugin voit aussi les notifications que l'application vous affiche."

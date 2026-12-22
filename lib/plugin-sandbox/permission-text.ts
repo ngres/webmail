@@ -3,6 +3,7 @@
 // `plugins.permissions.<key>.{title,body}`.
 
 import { ALL_PERMISSIONS, IMPLICIT_PERMISSIONS } from '../plugin-types';
+import { PRIVILEGED_ONLY_PERMISSIONS } from './frame-features';
 
 /**
  * Permissions that let a plugin read or send mail content, change what is
@@ -42,6 +43,10 @@ export const HIGH_RISK_PERMISSIONS: ReadonlySet<string> = new Set([
   'calendar:respond',
   // Changes how the app behaves for the user (lib/settings-schema.ts).
   'settings:change',
+  // Hears, sees or records the user, or what is on their screen.
+  'media:microphone',
+  'media:camera',
+  'media:screen',
 ]);
 
 /**
@@ -55,7 +60,7 @@ export function declaredPermissions(manifest: unknown): string[] {
   const known = new Set<string>(ALL_PERMISSIONS);
   return [...new Set([...strings(m.permissions), ...strings(m.optionalPermissions)])]
     .filter((p) => known.has(p))
-    .filter((p) => p !== 'keystore' || m.tier === 'privileged');
+    .filter((p) => !PRIVILEGED_ONLY_PERMISSIONS.includes(p) || m.tier === 'privileged');
 }
 
 /** Locale key segment for a permission: `email:read` → `email_read`. */

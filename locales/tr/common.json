@@ -7545,6 +7545,22 @@
         "title": "Bildirim panelleri göster",
         "body": "Ekranın altında, uygulamanın mesajlarının göründüğü yerde kendine ait küçük bir panel gösterir; örneğin gelen bir arama için. Sayfayı engellemez, yazmaya devam edebilir ve kapatabilirsiniz. Her biri eklentinin adını belirtir."
       },
+      "media_microphone": {
+        "title": "Mikrofonunuzu kullanma",
+        "body": "Mikrofonunuzun aldığı sesleri duyar, örneğin aramalar veya dikte için. Tarayıcınız da size sorabilir ve açık olduğunu gösterir."
+      },
+      "media_camera": {
+        "title": "Kameranızı kullanma",
+        "body": "Kameranızın gösterdiğini görür, örneğin görüntülü aramalar için. Tarayıcınız da size sorabilir ve açık olduğunu gösterir."
+      },
+      "media_screen": {
+        "title": "Ekranınızı paylaşma",
+        "body": "Ekranınızı, bir pencereyi veya sekmeyi görmek ister, örneğin bir aramada paylaşmak için. Tarayıcınız her seferinde sorar ve neyi paylaşacağınızı seçmenize izin verir."
+      },
+      "ui_fullscreen": {
+        "title": "İçeriği tam ekran gösterme",
+        "body": "Tüm ekranı kendi içeriğiyle doldurur, örneğin bir videoyla. Çıkmak için Esc tuşuna basın."
+      },
       "ui_notifications": {
         "title": "Bildirim gösterme",
         "body": "Cihazınızda bildirim gösterme ya da bildirimlere izin vermediyseniz uygulama içinde gösterme. Her bildirimde eklentinin adı yer alır. Eklenti, uygulamanın size gösterdiği bildirimleri de görür."

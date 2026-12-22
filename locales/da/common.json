@@ -7541,6 +7541,22 @@
         "title": "Vise meddelelser",
         "body": "Vise sit eget lille panel nederst på skærmen, hvor appens beskeder vises, for eksempel ved et indgående opkald. Det blokerer ikke siden, du kan skrive videre og lukke det. Hver meddelelse nævner plugin'et."
       },
+      "media_microphone": {
+        "title": "Bruge din mikrofon",
+        "body": "Høre hvad din mikrofon opfanger, fx til opkald eller diktat. Din browser kan også spørge dig og viser, når den er tændt."
+      },
+      "media_camera": {
+        "title": "Bruge dit kamera",
+        "body": "Se hvad dit kamera viser, fx til videoopkald. Din browser kan også spørge dig og viser, når det er tændt."
+      },
+      "media_screen": {
+        "title": "Dele din skærm",
+        "body": "Bede om at se din skærm, et vindue eller en fane, fx for at dele den i et opkald. Din browser spørger dig hver gang og lader dig vælge, hvad du deler."
+      },
+      "ui_fullscreen": {
+        "title": "Vise indhold i fuld skærm",
+        "body": "Fylde hele skærmen med sit eget indhold, fx en video. Tryk på Esc for at afslutte."
+      },
       "ui_notifications": {
         "title": "Vise notifikationer",
         "body": "Vise notifikationer på din enhed eller i appen, hvis du ikke har tilladt dem. Hver af dem nævner pluginets navn. Pluginet ser også de beskeder, appen viser dig."

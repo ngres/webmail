@@ -1842,6 +1842,15 @@ export const ALL_PERMISSIONS = [
   'ui:message-list', 'ui:contacts', 'ui:tasks', 'ui:files', 'ui:commands', 'ui:app-page',
   // Requests that carry an account or API key, added by the server (lib/plugin-secrets).
   'http:proxy',
+  // Browser features passed to the plugin's frames (lib/plugin-sandbox/frame-features.ts),
+  // each its Permissions Policy feature in the frame's `allow`. The microphone, the
+  // camera and sharing the screen are on the user's own computer: the user is asked
+  // even for a plugin an admin installed (ALWAYS_ASK_USER), and only the privileged
+  // tier gets them, as browsers refuse them to the null origin of an untrusted frame.
+  // Declare them in optionalPermissions: older webmails don't know them.
+  'media:microphone', 'media:camera', 'media:screen',
+  // Show an element of the plugin's frame full screen (requestFullscreen), any tier.
+  'ui:fullscreen',
   'admin:config',
   'app:lifecycle',
   // The AI assistant's host APIs, one list per area (lib/plugin-sandbox/assistant).

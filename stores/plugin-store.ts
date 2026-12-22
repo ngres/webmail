@@ -20,6 +20,7 @@ import { pluginStartWait } from '@/lib/plugin-sandbox/start-gate';
 import { keepLocales } from '@/lib/plugin-sandbox/plugin-locales';
 import { requestConsent } from '@/lib/plugin-sandbox/consent';
 import { keystoreCouldReach } from '@/lib/plugin-sandbox/host-api-keystore';
+import { ALWAYS_ASK_USER } from '@/lib/plugin-sandbox/permissions';
 import type { ValidatedPluginManifest } from '@/lib/extension-package';
 import { sha256Hex } from '@/lib/plugin-sandbox/bundle-integrity';
 import { checkManagedShape, downloadManagedBundle, type ShapeCheck, type UncheckedState } from '@/lib/plugin-sandbox/bundle-fetch';
@@ -436,8 +437,8 @@ export const usePluginStore = create<PluginStoreState>()(
         // Per-user consent gate: prompt for any permission the user has not
         // explicitly approved yet. Managed plugins (admin-pushed) skip this -
         // the admin has already approved them at install time - but for what
-        // an admin can't approve for someone else (askManagedKeystore).
-        await askManagedKeystore(plugin, set);
+        // an admin can't approve for someone else (askManagedDevicePermissions).
+        await askManagedDevicePermissions(plugin, set);
         const implicit = new Set<string>(IMPLICIT_PERMISSIONS);
         const granted = new Set<string>(plugin.grantedPermissions ?? []);
         const missing = (plugin.permissions ?? [])
@@ -645,9 +646,9 @@ export const usePluginStore = create<PluginStoreState>()(
           }
 
           // After the start, which doesn't wait for anyone to answer. A plugin runs without
-          // the keystore until then, and starts again to see what it was given.
+          // the keystore or its devices until then, and starts again to see what it was given.
           for (const plugin of get().plugins.filter(p => p.managed && p.enabled && p.status !== 'error')) {
-            void askManagedKeystore(plugin, set).then((granted) => {
+            void askManagedDevicePermissions(plugin, set).then((granted) => {
               const latest = get().plugins.find(p => p.id === plugin.id);
               if (!granted || !latest?.enabled) return;
               deactivatePlugin(plugin.id);
@@ -784,20 +785,25 @@ function forgetPreferencesOf(id: string): void {
 }
 
 /**
- * An admin's install doesn't cover the certificates on this person's computer, so they're
- * asked for that alone, also when an update adds it. Runs with or without it, as with any
- * optional permission. Says whether this added a grant.
+ * An admin's install doesn't cover the certificates, microphone, camera or screen of this
+ * person's computer (ALWAYS_ASK_USER), so they're asked for those alone, in one question, also
+ * when an update adds one. Runs with or without them, as with any optional permission. Says
+ * whether this added a grant.
  */
-async function askManagedKeystore(
+async function askManagedDevicePermissions(
   plugin: InstalledPlugin,
   set: (partial: Partial<PluginStoreState> | ((state: PluginStoreState) => Partial<PluginStoreState>)) => void,
 ): Promise<boolean> {
-  if (!plugin.managed || !plugin.permissions?.includes('keystore') || !keystoreCouldReach(plugin)) return false;
-  if (plugin.grantedPermissions?.includes('keystore') || plugin.declinedPermissions?.includes('keystore')) return false;
-  const accepted = await requestConsent(plugin.id, displayName(plugin), ['keystore' as Permission]);
+  if (!plugin.managed) return false;
+  const settled = new Set([...(plugin.grantedPermissions ?? []), ...(plugin.declinedPermissions ?? [])]);
+  const asked = (plugin.permissions ?? [])
+    .filter((p) => ALWAYS_ASK_USER.has(p) && !settled.has(p))
+    .filter((p) => p !== 'keystore' || keystoreCouldReach(plugin));
+  if (asked.length === 0) return false;
+  const accepted = await requestConsent(plugin.id, displayName(plugin), asked as Permission[]);
   const field = accepted ? 'grantedPermissions' : 'declinedPermissions';
   set(state => ({
-    plugins: state.plugins.map(p => (p.id === plugin.id ? { ...p, [field]: [...new Set([...(p[field] ?? []), 'keystore'])] } : p)),
+    plugins: state.plugins.map(p => (p.id === plugin.id ? { ...p, [field]: [...new Set([...(p[field] ?? []), ...asked])] } : p)),
   }));
   return accepted;
 }

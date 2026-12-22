@@ -7544,6 +7544,22 @@
         "title": "Mostrar avisos",
         "body": "Mostrar un petit tauler propi a la part inferior de la pantalla, on apareixen els missatges de l'aplicació, per exemple per a una trucada entrant. No bloqueja la pàgina, podeu continuar escrivint i tancar-lo. Cadascun indica el nom del connector."
       },
+      "media_microphone": {
+        "title": "Fer servir el micròfon",
+        "body": "Sentir el que capta el micròfon, per exemple per a trucades o dictat. El navegador també us ho pot preguntar i mostra quan està actiu."
+      },
+      "media_camera": {
+        "title": "Fer servir la càmera",
+        "body": "Veure el que mostra la càmera, per exemple per a videotrucades. El navegador també us ho pot preguntar i mostra quan està activa."
+      },
+      "media_screen": {
+        "title": "Compartir la pantalla",
+        "body": "Demanar veure la pantalla, una finestra o una pestanya, per exemple per compartir-la en una trucada. El navegador us ho pregunta cada vegada i us deixa triar què compartiu."
+      },
+      "ui_fullscreen": {
+        "title": "Mostrar contingut a pantalla completa",
+        "body": "Omplir tota la pantalla amb contingut propi, per exemple un vídeo. Premeu Esc per sortir."
+      },
       "ui_notifications": {
         "title": "Mostrar notificacions",
         "body": "Mostrar notificacions al dispositiu, o dins l'aplicació si no les heu permeses. Cadascuna indica el nom del connector. El connector també veu els avisos que l'aplicació us mostra."

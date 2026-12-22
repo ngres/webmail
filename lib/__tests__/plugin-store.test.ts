@@ -999,6 +999,77 @@ describe('a plugin an admin installed, and the certificates on this computer', (
   });
 });
 
+describe('a plugin an admin installed, and the microphone and camera of this computer', () => {
+  const serverCalls = {
+    id: 'calls', name: 'Calls', version: '1.0.0', author: 'a', description: '', type: 'hook', tier: 'privileged',
+    permissions: ['crypto:full', 'media:microphone', 'media:camera', 'ui:fullscreen'], entrypoint: 'index.js', forceEnabled: true, bundleHash: 'h',
+  };
+  const local = (overrides: Partial<InstalledPlugin> = {}) => mockPlugin({
+    id: 'calls', name: 'Calls', version: '1.0.0', tier: 'privileged', managed: true, enabled: true, status: 'enabled', adminApproved: true, bundleHash: 'h',
+    permissions: serverCalls.permissions, ...overrides,
+  });
+  const answerConsent = (answer: boolean) => {
+    const seen: string[][] = [];
+    const stop = subscribeConsent(() => {
+      const request = consentHead();
+      if (!request) return;
+      seen.push(request.permissions);
+      queueMicrotask(() => resolveConsent(answer));
+    });
+    return { seen, stop };
+  };
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 10));
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetStore();
+    vi.mocked(pluginStorage.codeIds).mockResolvedValue(['calls']);
+    mocks.apiFetch.mockImplementation(async (url: string) => (String(url).startsWith('/api/plugins')
+      ? new Response(JSON.stringify({ plugins: [serverCalls], themes: [] }))
+      : new Response(JSON.stringify({}))));
+  });
+  afterEach(() => { delete (window as { bulwarkDesktop?: unknown }).bulwarkDesktop; });
+
+  it('asks this person for the devices, in one question, and leaves the rest to the admin', async () => {
+    usePluginStore.setState({ plugins: [local()] });
+    const { seen, stop } = answerConsent(true);
+    await usePluginStore.getState().initializePlugins();
+    await settle();
+    stop();
+    expect(seen).toEqual([['media:microphone', 'media:camera']]);
+    expect(usePluginStore.getState().plugins[0].grantedPermissions).toEqual(['media:microphone', 'media:camera']);
+  });
+
+  it('asks for the certificates in the same question, in the desktop app', async () => {
+    (window as { bulwarkDesktop?: unknown }).bulwarkDesktop = { version: 1, keystore: {} };
+    const permissions = [...serverCalls.permissions, 'keystore'];
+    mocks.apiFetch.mockImplementation(async (url: string) => (String(url).startsWith('/api/plugins')
+      ? new Response(JSON.stringify({ plugins: [{ ...serverCalls, permissions }], themes: [] }))
+      : new Response(JSON.stringify({}))));
+    usePluginStore.setState({ plugins: [local({ permissions })] });
+    const { seen, stop } = answerConsent(true);
+    await usePluginStore.getState().initializePlugins();
+    await settle();
+    stop();
+    expect(seen).toEqual([['media:microphone', 'media:camera', 'keystore']]);
+  });
+
+  it('keeps a no, and does not ask again', async () => {
+    usePluginStore.setState({ plugins: [local()] });
+    const first = answerConsent(false);
+    await usePluginStore.getState().initializePlugins();
+    await settle();
+    first.stop();
+    expect(usePluginStore.getState().plugins[0].declinedPermissions).toEqual(['media:microphone', 'media:camera']);
+    usePluginStore.setState({ initialized: false });
+    const second = answerConsent(true);
+    await usePluginStore.getState().initializePlugins();
+    await settle();
+    second.stop();
+    expect(second.seen).toEqual([]);
+  });
+});
+
 describe('the order plugins start in', () => {
   const server = (id: string) => ({
     id, name: id, version: '1.0.0', author: 'admin', description: '', type: 'hook',

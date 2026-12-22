@@ -7544,6 +7544,22 @@
         "title": "Eigen meldingsvensters tonen",
         "body": "Een klein eigen paneel onderaan het scherm tonen, waar ook de berichten van de app verschijnen, bijvoorbeeld bij een inkomend gesprek. Het blokkeert de pagina niet, u kunt verder typen en het sluiten. Elke melding noemt de plug-in."
       },
+      "media_microphone": {
+        "title": "Je microfoon gebruiken",
+        "body": "Horen wat je microfoon opvangt, bijvoorbeeld voor gesprekken of dicteren. Je browser kan het je ook vragen en laat zien wanneer hij aan staat."
+      },
+      "media_camera": {
+        "title": "Je camera gebruiken",
+        "body": "Zien wat je camera laat zien, bijvoorbeeld voor videogesprekken. Je browser kan het je ook vragen en laat zien wanneer hij aan staat."
+      },
+      "media_screen": {
+        "title": "Je scherm delen",
+        "body": "Vragen om je scherm, een venster of een tabblad te zien, bijvoorbeeld om het in een gesprek te delen. Je browser vraagt het elke keer en laat je kiezen wat je deelt."
+      },
+      "ui_fullscreen": {
+        "title": "Inhoud schermvullend tonen",
+        "body": "Het hele scherm vullen met eigen inhoud, bijvoorbeeld een video. Druk op Esc om te stoppen."
+      },
       "ui_notifications": {
         "title": "Meldingen tonen",
         "body": "Meldingen op je apparaat tonen, of in de app als je ze niet hebt toegestaan. Elke melding noemt de naam van de plug-in. De plug-in ziet ook de meldingen die de app je toont."

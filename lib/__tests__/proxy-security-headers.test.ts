@@ -29,6 +29,7 @@ vi.mock('@/lib/admin/config-manager', () => ({
 }));
 vi.mock('@/lib/setup/state', () => ({ detectSetupState: vi.fn(() => 'configured') }));
 vi.mock('@/lib/admin/csp-frame-origins', () => ({ getEnabledPluginFrameOrigins: vi.fn(async () => []) }));
+vi.mock('@/lib/admin/plugin-media-features', () => ({ getEnabledPluginMediaFeatures: vi.fn(async () => []) }));
 vi.mock('next-intl/middleware', async () => {
   const { NextResponse } = await import('next/server');
   return { default: () => () => NextResponse.next() };
@@ -37,6 +38,7 @@ vi.mock('next-intl/middleware', async () => {
 import { proxy, isStaticAssetPath, mailFrameAncestors } from '@/proxy';
 import { configManager } from '@/lib/admin/config-manager';
 import { getEnabledPluginFrameOrigins } from '@/lib/admin/csp-frame-origins';
+import { getEnabledPluginMediaFeatures } from '@/lib/admin/plugin-media-features';
 
 function load(path: string): Promise<Response> {
   return proxy(new NextRequest('http://localhost:3000' + path, {
@@ -325,6 +327,34 @@ describe('Permissions-Policy for the operator\'s sidebar apps', () => {
     withApps([{ ...chat, openMode: 'tab', allow: ['microphone', 'camera'] }]);
     expect((await load('/en/mail')).headers.get('permissions-policy'))
       .toBe('camera=(), microphone=(), geolocation=(), payment=()');
+  });
+});
+
+// A privileged plugin that declares the microphone or the camera needs them in
+// the page's header too, for its frames on this origin (`self`); the plugin
+// origin is in proxy-plugin-frame-origin.test.ts. The frame's own `allow` and
+// the user's yes do the rest.
+describe('Permissions-Policy for privileged plugins', () => {
+  afterEach(() => {
+    vi.mocked(configManager.getPolicy).mockImplementation(() => ({ features: { pluginsEnabled: false } }) as never);
+    vi.mocked(getEnabledPluginMediaFeatures).mockImplementation(async () => []);
+  });
+
+  const pluginsOn = () => vi.mocked(configManager.getPolicy).mockImplementation(() => ({ features: { pluginsEnabled: true } }) as never);
+
+  it('allows the page itself what a plugin declares', async () => {
+    pluginsOn();
+    vi.mocked(getEnabledPluginMediaFeatures).mockImplementation(async () => ['microphone']);
+    expect((await load('/en/mail')).headers.get('permissions-policy'))
+      .toBe('camera=(), microphone=(self), geolocation=(), payment=()');
+  });
+
+  it('asks nothing of the registry while plugins are off', async () => {
+    vi.mocked(getEnabledPluginMediaFeatures).mockClear();
+    vi.mocked(getEnabledPluginMediaFeatures).mockImplementation(async () => ['microphone']);
+    expect((await load('/en/mail')).headers.get('permissions-policy'))
+      .toBe('camera=(), microphone=(), geolocation=(), payment=()');
+    expect(getEnabledPluginMediaFeatures).not.toHaveBeenCalled();
   });
 });
 

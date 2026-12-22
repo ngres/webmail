@@ -7576,6 +7576,22 @@
         "title": "Prikaz plošč z obvestili",
         "body": "Prikaže svojo majhno ploščo na dnu zaslona, kjer se pojavljajo sporočila aplikacije, na primer za dohodni klic. Ne blokira strani, lahko tipkate naprej in jo zaprete. Vsaka navaja ime vtičnika."
       },
+      "media_microphone": {
+        "title": "Uporaba mikrofona",
+        "body": "Sliši, kar zajame vaš mikrofon, na primer za klice ali narekovanje. Tudi brskalnik vas lahko vpraša in pokaže, kdaj je vklopljen."
+      },
+      "media_camera": {
+        "title": "Uporaba kamere",
+        "body": "Vidi, kar kaže vaša kamera, na primer za videoklice. Tudi brskalnik vas lahko vpraša in pokaže, kdaj je vklopljena."
+      },
+      "media_screen": {
+        "title": "Deljenje zaslona",
+        "body": "Prosi za ogled zaslona, okna ali zavihka, na primer za deljenje v klicu. Brskalnik vas vpraša vsakič in vam pusti izbrati, kaj delite."
+      },
+      "ui_fullscreen": {
+        "title": "Vsebina čez cel zaslon",
+        "body": "Napolni cel zaslon s svojo vsebino, na primer z videom. Za izhod pritisnite Esc."
+      },
       "ui_notifications": {
         "title": "Prikaz obvestil",
         "body": "Prikazuje obvestila na vaši napravi ali v aplikaciji, če jih niste dovolili. Vsako navaja ime vtičnika. Vidi tudi obvestila, ki vam jih prikaže aplikacija."

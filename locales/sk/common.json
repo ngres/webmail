@@ -7543,6 +7543,22 @@
         "title": "Zobrazovať vlastné panely upozornení",
         "body": "Zobraziť vlastný malý panel dole na obrazovke, kde sa zobrazujú správy aplikácie, napríklad pri prichádzajúcom hovore. Neblokuje stránku, môžete ďalej písať a môžete ho zavrieť. Každé upozornenie uvádza názov doplnku."
       },
+      "media_microphone": {
+        "title": "Používať mikrofón",
+        "body": "Počuť, čo zachytí váš mikrofón, napríklad pri hovoroch alebo diktovaní. Prehliadač sa vás môže tiež opýtať a ukazuje, kedy je zapnutý."
+      },
+      "media_camera": {
+        "title": "Používať kameru",
+        "body": "Vidieť, čo ukazuje vaša kamera, napríklad pri videohovoroch. Prehliadač sa vás môže tiež opýtať a ukazuje, kedy je zapnutá."
+      },
+      "media_screen": {
+        "title": "Zdieľať obrazovku",
+        "body": "Žiadať o pohľad na vašu obrazovku, okno alebo kartu, napríklad na zdieľanie v hovore. Prehliadač sa vás zakaždým opýta a nechá vás vybrať, čo zdieľať."
+      },
+      "ui_fullscreen": {
+        "title": "Zobraziť obsah na celú obrazovku",
+        "body": "Vyplniť celú obrazovku vlastným obsahom, napríklad videom. Klávesom Esc ju opustíte."
+      },
       "ui_notifications": {
         "title": "Zobrazovať upozornenia",
         "body": "Zobrazuje upozornenia vo vašom zariadení alebo v aplikácii, ak ste ich nepovolili. Každé uvádza názov doplnku. Doplnok tiež vidí upozornenia, ktoré vám aplikácia zobrazuje."

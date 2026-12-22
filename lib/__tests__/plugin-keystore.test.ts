@@ -303,6 +303,37 @@ describe('the manifest', () => {
   });
 });
 
+describe('the microphone, camera and screen in a manifest', () => {
+  const BASE = { id: 'calls-test', name: 'P', version: '1.0.0', author: 'a', description: 'd', type: 'hook' };
+
+  it('are granted to a privileged plugin, as plain or optional permissions', () => {
+    const { manifest, errors } = checkPluginManifest({
+      ...BASE, tier: 'privileged', permissions: ['crypto:full', 'media:microphone'], optionalPermissions: ['media:camera', 'media:screen'],
+    });
+    expect(errors).toEqual([]);
+    expect(manifest!.permissions).toEqual(['crypto:full', 'media:microphone', 'media:camera', 'media:screen']);
+  });
+
+  it('refuse an untrusted plugin that needs them', () => {
+    const { manifest, errors } = checkPluginManifest({ ...BASE, permissions: ['media:microphone', 'media:camera'] });
+    expect(manifest).toBeNull();
+    expect(errors.join()).toMatch(/"media:microphone", "media:camera" need the privileged tier/);
+  });
+
+  it('are left out, with a warning, for an untrusted plugin that only may use them', () => {
+    const { manifest, errors, warnings } = checkPluginManifest({ ...BASE, permissions: ['email:read'], optionalPermissions: ['media:screen'] });
+    expect(errors).toEqual([]);
+    expect(manifest!.permissions).toEqual(['email:read']);
+    expect(warnings.join()).toMatch(/Left out "media:screen": it needs the privileged tier/);
+  });
+
+  it('do not hold back full screen, which any tier may have', () => {
+    const { manifest, errors } = checkPluginManifest({ ...BASE, permissions: ['ui:fullscreen'] });
+    expect(errors).toEqual([]);
+    expect(manifest!.permissions).toEqual(['ui:fullscreen']);
+  });
+});
+
 describe('a keystore call and the hook timer', () => {
   const ID = 'smime';
 

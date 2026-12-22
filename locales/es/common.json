@@ -7550,6 +7550,22 @@
         "title": "Mostrar avisos",
         "body": "Mostrar un pequeño panel propio en la parte inferior de la pantalla, donde aparecen los mensajes de la aplicación, por ejemplo para una llamada entrante. No bloquea la página, puede seguir escribiendo y cerrarlo. Cada uno indica el nombre del plugin."
       },
+      "media_microphone": {
+        "title": "Usar tu micrófono",
+        "body": "Oír lo que capta tu micrófono, por ejemplo para llamadas o dictado. Tu navegador también puede preguntarte, y muestra cuándo está activo."
+      },
+      "media_camera": {
+        "title": "Usar tu cámara",
+        "body": "Ver lo que muestra tu cámara, por ejemplo para videollamadas. Tu navegador también puede preguntarte, y muestra cuándo está activa."
+      },
+      "media_screen": {
+        "title": "Compartir tu pantalla",
+        "body": "Pedir ver tu pantalla, una ventana o una pestaña, por ejemplo para compartirla en una llamada. Tu navegador te pregunta cada vez y te deja elegir qué compartir."
+      },
+      "ui_fullscreen": {
+        "title": "Mostrar contenido a pantalla completa",
+        "body": "Llenar toda la pantalla con su propio contenido, por ejemplo un vídeo. Pulsa Esc para salir."
+      },
       "ui_notifications": {
         "title": "Mostrar notificaciones",
         "body": "Mostrar notificaciones en tu dispositivo, o dentro de la aplicación si no las has permitido. Cada una indica el nombre del complemento. El complemento también ve los avisos que la aplicación te muestra."

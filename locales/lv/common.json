@@ -7543,6 +7543,22 @@
         "title": "Rādīt paziņojumu paneļus",
         "body": "Rādīt savu nelielu paneli ekrāna apakšā, kur parādās lietotnes ziņojumi, piemēram, ienākoša zvana gadījumā. Tas nebloķē lapu, varat turpināt rakstīt un to aizvērt. Katrā ir norādīts spraudņa nosaukums."
       },
+      "media_microphone": {
+        "title": "Izmantot mikrofonu",
+        "body": "Dzirdēt, ko uztver jūsu mikrofons, piemēram, zvaniem vai diktēšanai. Arī pārlūks var jums jautāt un rāda, kad tas ir ieslēgts."
+      },
+      "media_camera": {
+        "title": "Izmantot kameru",
+        "body": "Redzēt, ko rāda jūsu kamera, piemēram, videozvaniem. Arī pārlūks var jums jautāt un rāda, kad tā ir ieslēgta."
+      },
+      "media_screen": {
+        "title": "Kopīgot ekrānu",
+        "body": "Lūgt redzēt jūsu ekrānu, logu vai cilni, piemēram, lai to kopīgotu zvanā. Pārlūks jautā katru reizi un ļauj izvēlēties, ko kopīgot."
+      },
+      "ui_fullscreen": {
+        "title": "Rādīt saturu pilnekrānā",
+        "body": "Aizpildīt visu ekrānu ar savu saturu, piemēram, video. Nospiediet Esc, lai izietu."
+      },
       "ui_notifications": {
         "title": "Rādīt paziņojumus",
         "body": "Rādīt paziņojumus jūsu ierīcē vai lietotnē, ja neesat tos atļāvis. Katrā ir spraudņa nosaukums. Spraudnis redz arī paziņojumus, ko jums rāda lietotne."

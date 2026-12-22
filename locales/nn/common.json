@@ -7570,6 +7570,22 @@
         "title": "Vise eigne varselpanel",
         "body": "Vise eit eige lite panel nedst på skjermen, der meldingane frå appen kjem, til dømes ved ein innkomande samtale. Det blokkerer ikkje sida, du kan skrive vidare og lukke det. Kvart varsel nemner programtillegget."
       },
+      "media_microphone": {
+        "title": "Bruke mikrofonen din",
+        "body": "Høyre det mikrofonen din fangar opp, til dømes for samtalar eller diktering. Nettlesaren kan òg spørje deg, og viser når han er på."
+      },
+      "media_camera": {
+        "title": "Bruke kameraet ditt",
+        "body": "Sjå det kameraet ditt viser, til dømes for videosamtalar. Nettlesaren kan òg spørje deg, og viser når det er på."
+      },
+      "media_screen": {
+        "title": "Dele skjermen din",
+        "body": "Be om å sjå skjermen din, eit vindauge eller ei fane, til dømes for å dele han i ein samtale. Nettlesaren spør deg kvar gong og lèt deg velje kva du deler."
+      },
+      "ui_fullscreen": {
+        "title": "Vise innhald i fullskjerm",
+        "body": "Fylle heile skjermen med eige innhald, til dømes ein video. Trykk Esc for å avslutte."
+      },
       "ui_notifications": {
         "title": "Vis varsel",
         "body": "Vis varsel på eininga di, eller i appen om du ikkje har late det vere. Kvar einskild viser kva plugin det er. Pluginen ser òg meldingane som appen viser deg."

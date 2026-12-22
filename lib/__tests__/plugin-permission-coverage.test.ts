@@ -10,6 +10,7 @@ vi.mock('@/stores/toast-store', () => ({
 }));
 
 import { PERM_PER_METHOD } from '../plugin-sandbox/host-api';
+import { FRAME_FEATURE_PERMISSIONS } from '../plugin-sandbox/frame-features';
 
 const root = path.resolve(__dirname, '../..');
 
@@ -47,6 +48,11 @@ function gatedPermissions(): Map<string, string[]> {
     for (const [prop, perm] of Object.entries(spec.props)) add(perm, `slot prop ${slot}.${prop}`);
   }
   for (const perm of IMPLICIT_PERMISSIONS) add(perm, 'implicit');
+  // Browser features in the frames' `allow`, one table, checked in one loop.
+  const frameFeatures = 'lib/plugin-sandbox/frame-features.ts';
+  if (readFileSync(path.join(root, frameFeatures), 'utf8').includes('pluginHasPermission(plugin, permission)')) {
+    for (const perm of Object.keys(FRAME_FEATURE_PERMISSIONS)) add(perm, frameFeatures);
+  }
   for (const [perm, gate] of Object.entries(OTHER_GATES)) {
     if (readFileSync(path.join(root, gate.file), 'utf8').includes(gate.call)) add(perm, gate.file);
   }

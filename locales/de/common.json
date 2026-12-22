@@ -7545,6 +7545,22 @@
         "title": "Eigene Hinweisfelder anzeigen",
         "body": "Ein kleines eigenes Feld unten am Bildschirm zeigen, wo auch die Meldungen der App erscheinen, etwa bei einem eingehenden Anruf. Es sperrt die Seite nicht, Sie können weitertippen und es schließen. Jeder Hinweis nennt das Plugin."
       },
+      "media_microphone": {
+        "title": "Ihr Mikrofon verwenden",
+        "body": "Hören, was Ihr Mikrofon aufnimmt, etwa für Anrufe oder Diktate. Ihr Browser fragt Sie eventuell ebenfalls und zeigt an, wenn es an ist."
+      },
+      "media_camera": {
+        "title": "Ihre Kamera verwenden",
+        "body": "Sehen, was Ihre Kamera zeigt, etwa für Videoanrufe. Ihr Browser fragt Sie eventuell ebenfalls und zeigt an, wenn sie an ist."
+      },
+      "media_screen": {
+        "title": "Ihren Bildschirm teilen",
+        "body": "Bittet darum, Ihren Bildschirm, ein Fenster oder einen Tab zu sehen, etwa um ihn in einem Anruf zu teilen. Ihr Browser fragt Sie jedes Mal und lässt Sie wählen, was Sie teilen."
+      },
+      "ui_fullscreen": {
+        "title": "Inhalte im Vollbild zeigen",
+        "body": "Den ganzen Bildschirm mit eigenen Inhalten füllen, etwa einem Video. Mit Esc verlassen Sie das Vollbild."
+      },
       "ui_notifications": {
         "title": "Benachrichtigungen anzeigen",
         "body": "Benachrichtigungen auf Ihrem Gerät anzeigen oder in der App, wenn Sie sie nicht erlaubt haben. Jede nennt den Namen des Plugins. Das Plugin sieht auch die Hinweise, die die App Ihnen anzeigt."

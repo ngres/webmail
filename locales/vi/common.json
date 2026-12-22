@@ -7574,6 +7574,22 @@
         "title": "Hiển thị khung thông báo",
         "body": "Hiển thị một bảng nhỏ của riêng nó ở cuối màn hình, nơi các tin nhắn của ứng dụng xuất hiện, ví dụ khi có cuộc gọi đến. Nó không chặn trang, bạn có thể tiếp tục gõ và đóng nó. Mỗi thông báo đều nêu tên plugin."
       },
+      "media_microphone": {
+        "title": "Dùng micrô",
+        "body": "Nghe những gì micrô thu được, ví dụ cho cuộc gọi hoặc đọc chính tả. Trình duyệt cũng có thể hỏi bạn và cho biết khi nào micrô đang bật."
+      },
+      "media_camera": {
+        "title": "Dùng camera",
+        "body": "Thấy những gì camera hiển thị, ví dụ cho cuộc gọi video. Trình duyệt cũng có thể hỏi bạn và cho biết khi nào camera đang bật."
+      },
+      "media_screen": {
+        "title": "Chia sẻ màn hình",
+        "body": "Xin xem màn hình, một cửa sổ hoặc một thẻ của bạn, ví dụ để chia sẻ trong cuộc gọi. Trình duyệt hỏi bạn mỗi lần và cho bạn chọn nội dung chia sẻ."
+      },
+      "ui_fullscreen": {
+        "title": "Hiển thị toàn màn hình",
+        "body": "Lấp đầy toàn bộ màn hình bằng nội dung riêng, ví dụ một video. Nhấn Esc để thoát."
+      },
       "ui_notifications": {
         "title": "Hiển thị thông báo",
         "body": "Hiển thị thông báo trên thiết bị, hoặc trong ứng dụng nếu bạn chưa cấp quyền thông báo. Mỗi thông báo đều ghi tên plugin. Plugin cũng thấy các thông báo mà ứng dụng hiển thị cho bạn."

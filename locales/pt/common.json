@@ -7547,6 +7547,22 @@
         "title": "Mostrar avisos",
         "body": "Mostrar um pequeno painel próprio na parte inferior do ecrã, onde aparecem as mensagens da aplicação, por exemplo para uma chamada recebida. Não bloqueia a página, pode continuar a escrever e fechá-lo. Cada um indica o nome do plugin."
       },
+      "media_microphone": {
+        "title": "Usar o seu microfone",
+        "body": "Ouvir o que o seu microfone capta, por exemplo para chamadas ou ditado. O seu navegador também pode perguntar, e mostra quando está ligado."
+      },
+      "media_camera": {
+        "title": "Usar a sua câmara",
+        "body": "Ver o que a sua câmara mostra, por exemplo para videochamadas. O seu navegador também pode perguntar, e mostra quando está ligada."
+      },
+      "media_screen": {
+        "title": "Partilhar o seu ecrã",
+        "body": "Pedir para ver o seu ecrã, uma janela ou um separador, por exemplo para o partilhar numa chamada. O seu navegador pergunta sempre e deixa-o escolher o que partilhar."
+      },
+      "ui_fullscreen": {
+        "title": "Mostrar conteúdo em ecrã inteiro",
+        "body": "Preencher o ecrã inteiro com conteúdo próprio, por exemplo um vídeo. Prima Esc para sair."
+      },
       "ui_notifications": {
         "title": "Mostrar notificações",
         "body": "Mostrar notificações no seu dispositivo, ou dentro do aplicativo se você não as permitiu. Cada uma indica o nome do plugin. O plugin também vê os avisos que o aplicativo mostra para você."

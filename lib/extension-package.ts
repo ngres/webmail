@@ -24,6 +24,7 @@ import {
 import { sanitizeSkinCSS, sanitizeThemeCSS } from './theme-loader';
 import { compileAdvancedTheme, isAdvancedManifest } from './theme-compiler';
 import { sanitizeApiPostPaths, sanitizeFrameOrigins, sanitizeHttpOrigins } from './extension-origins';
+import { MEDIA_PERMISSIONS } from './plugin-sandbox/frame-features';
 import { EXTENSION_ID_RE } from '@/lib/admin/extension-id';
 import { FIELD_TYPES, checkFieldExtras, checkOptions, listEntryProblem, listValue, selectValues, tidyListEntry, type PluginField } from './plugin-setting-fields';
 
@@ -451,6 +452,7 @@ export function checkPluginManifest(m: Record<string, unknown>, opts: { appVersi
       if (unknown.length > 0) errors.push(`Unknown permissions: ${unknown.join(', ')} (this Bulwark version does not offer them)`);
     }
   }
+  const requiredPermissions = [...permissions];
   // Permissions a plugin uses when the webmail offers them: the ones this
   // version knows are granted like "permissions" (and shown for consent the
   // same way); unknown ones are left out, so one package installs on older
@@ -471,6 +473,19 @@ export function checkPluginManifest(m: Record<string, unknown>, opts: { appVersi
   if (tier !== 'privileged' && permissions.includes('keystore')) {
     warnings.push('Left out the "keystore" permission: it needs the privileged tier');
     permissions = permissions.filter((p) => p !== 'keystore');
+  }
+  // Browsers refuse the microphone, the camera and screen sharing to the null
+  // origin of an untrusted frame (frame-features.ts). Asked for as a must, the
+  // plugin couldn't work: refused. Asked for as optional, left out like keystore.
+  if (tier !== 'privileged') {
+    const media = permissions.filter((p) => (MEDIA_PERMISSIONS as readonly string[]).includes(p));
+    const required = media.filter((p) => requiredPermissions.includes(p));
+    if (required.length > 0) {
+      errors.push(`${required.map((p) => `"${p}"`).join(', ')} need${required.length === 1 ? 's' : ''} the privileged tier: browsers refuse them to an untrusted plugin's frame`);
+    } else if (media.length > 0) {
+      warnings.push(`Left out ${media.map((p) => `"${p}"`).join(', ')}: ${media.length === 1 ? 'it needs' : 'they need'} the privileged tier`);
+    }
+    permissions = permissions.filter((p) => !media.includes(p));
   }
   if (tier === 'privileged' && !permissions.includes('crypto:full')) {
     errors.push('A privileged plugin must request the "crypto:full" permission');

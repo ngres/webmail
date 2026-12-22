@@ -7577,6 +7577,22 @@
         "title": "Visa notispaneler",
         "body": "Visa en liten egen panel längst ner på skärmen, där appens meddelanden visas, till exempel för ett inkommande samtal. Den blockerar inte sidan, du kan fortsätta skriva och du kan stänga den. Varje panel anger vilket insticksprogram det gäller."
       },
+      "media_microphone": {
+        "title": "Använda din mikrofon",
+        "body": "Höra vad din mikrofon fångar upp, till exempel för samtal eller diktering. Din webbläsare kan också fråga dig och visar när den är på."
+      },
+      "media_camera": {
+        "title": "Använda din kamera",
+        "body": "Se vad din kamera visar, till exempel för videosamtal. Din webbläsare kan också fråga dig och visar när den är på."
+      },
+      "media_screen": {
+        "title": "Dela din skärm",
+        "body": "Be om att se din skärm, ett fönster eller en flik, till exempel för att dela den i ett samtal. Din webbläsare frågar dig varje gång och låter dig välja vad du delar."
+      },
+      "ui_fullscreen": {
+        "title": "Visa innehåll i helskärm",
+        "body": "Fylla hela skärmen med eget innehåll, till exempel en video. Tryck på Esc för att lämna."
+      },
       "ui_notifications": {
         "title": "Visa aviseringar",
         "body": "Visa aviseringar på din enhet, eller i appen om du inte har tillåtit dem. Varje avisering anger vilket insticksprogram det gäller. Det ser också de notiser som appen visar dig."

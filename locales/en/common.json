@@ -7574,6 +7574,22 @@
         "title": "Show notice panels",
         "body": "Show a small panel of its own at the bottom of the screen, where the app's messages appear, for example for an incoming call. It doesn't block the page, you can keep typing, and you can close it. Each one names the plugin."
       },
+      "media_microphone": {
+        "title": "Use your microphone",
+        "body": "Hear what your microphone picks up, for example for calls or dictation. Your browser may ask you too, and shows when it is on."
+      },
+      "media_camera": {
+        "title": "Use your camera",
+        "body": "See what your camera shows, for example for video calls. Your browser may ask you too, and shows when it is on."
+      },
+      "media_screen": {
+        "title": "Share your screen",
+        "body": "Ask to see your screen, a window or a tab, for example to share it in a call. Your browser asks you each time and lets you choose what to share."
+      },
+      "ui_fullscreen": {
+        "title": "Show content full screen",
+        "body": "Fill the whole screen with its own content, for example a video. Press Esc to leave."
+      },
       "ui_notifications": {
         "title": "Show notifications",
         "body": "Show notifications on your device, or in the app if you haven't allowed them. Each one names the plugin. It also sees the notices the app shows you."
